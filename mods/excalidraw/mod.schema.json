@@ -14,10 +14,9 @@
       "properties": {
         "libraries_folder": {
           "title": "Libraries folder",
-          "description": "The folder whose .excalidrawlib files the Library list (Shift+L in a drawing) offers. An absolute path, or one starting with ~/.",
+          "description": "The folder whose .excalidrawlib files the Library list (Shift+L in a drawing) offers. An absolute path, or one starting with ~/. Unset, the list asks for one.",
           "type": "string",
-          "default": "~/Data/Excalidraw/Libraries",
-          "examples": ["~/Data/Excalidraw/Libraries"]
+          "examples": ["~/Excalidraw/Libraries"]
         }
       }
     }

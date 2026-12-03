@@ -76,8 +76,6 @@ const SELECTION = "#6965db";
 const UI = { surface: "#ffffff", border: "#e9ecef", swatchBorder: "#ced4da", foreground: "#1e1e1e", muted: "#868e96", selected: "#e0dfff", hover: "#f1f0ff" };
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 30;
-// mod.schema.json declares the same default; this covers a build that has no schema loaded.
-const LIBRARIES_FOLDER = "~/Data/Excalidraw/Libraries";
 
 const dirname = (p) => p.slice(0, p.lastIndexOf("/")) || "/";
 const basename = (p) => p.slice(p.lastIndexOf("/") + 1);
@@ -1053,7 +1051,7 @@ export default class Excalidraw extends View {
   // ---- library -----------------------------------------------------------------------
 
   libraryFolder() {
-    return resolveFile(modSettings()?.libraries_folder) ?? resolveFile(LIBRARIES_FOLDER);
+    return resolveFile(modSettings()?.libraries_folder);
   }
 
   /** Opens the list; the item goes at `at` (GPUI px in the canvas), else the view's centre. */

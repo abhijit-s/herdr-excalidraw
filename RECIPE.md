@@ -92,7 +92,7 @@ Choosing a drawing:
   text or the selected shape's text. `escape` clears the selection and returns to Select.
   `cmd-a` selects everything. `cmd-z` undoes, `cmd-shift-z` and `cmd-y` redo (100 steps).
 - `shift-l`, or the books button after the tools, drops a list of every item in the
-  `.excalidrawlib` files of the `libraries_folder` setting (default `~/Data/Excalidraw/Libraries`)
+  `.excalidrawlib` files of the `libraries_folder` setting (unset, the list asks for it)
   over the canvas, in Herdr's picker look with a filter field; every word typed must appear in the
   library or item name. ↑/↓ wrap over the first 150 matches, Enter or a click inserts, Escape or a
   click on the canvas closes. Version 2 files (`libraryItems`) and version 1 files (`library`) are
