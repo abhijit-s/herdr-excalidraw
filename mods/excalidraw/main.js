@@ -4984,6 +4984,12 @@ var LibraryPicker = class {
     }
     this.loaded = false;
     let names;
+    if (!folder) {
+      this.items = [];
+      this.error = "Choose a libraries folder under Settings > Mods > Excalidraw.";
+      this.loaded = true;
+      return;
+    }
     try {
       names = (await fs2.readdir(folder, { withFileTypes: true })).filter((e4) => !e4.isDirectory() && e4.name.toLowerCase().endsWith(LIBRARY_EXT) && !e4.name.startsWith(".")).map((e4) => e4.name).sort((a, b) => a.localeCompare(b));
       this.error = null;
@@ -5117,7 +5123,6 @@ var SELECTION = "#6965db";
 var UI = { surface: "#ffffff", border: "#e9ecef", swatchBorder: "#ced4da", foreground: "#1e1e1e", muted: "#868e96", selected: "#e0dfff", hover: "#f1f0ff" };
 var MIN_ZOOM = 0.1;
 var MAX_ZOOM = 30;
-var LIBRARIES_FOLDER = "~/Data/Excalidraw/Libraries";
 var dirname = (p2) => p2.slice(0, p2.lastIndexOf("/")) || "/";
 var basename = (p2) => p2.slice(p2.lastIndexOf("/") + 1);
 var samePath = (a, b) => a === b || a === `/private${b}` || `/private${a}` === b;
@@ -6047,7 +6052,7 @@ var Excalidraw = class extends View {
   }
   // ---- library -----------------------------------------------------------------------
   libraryFolder() {
-    return resolveFile(modSettings()?.libraries_folder) ?? resolveFile(LIBRARIES_FOLDER);
+    return resolveFile(modSettings()?.libraries_folder);
   }
   /** Opens the list; the item goes at `at` (GPUI px in the canvas), else the view's centre. */
   openLibrary(at, cx) {

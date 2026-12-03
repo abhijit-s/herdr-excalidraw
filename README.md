@@ -73,7 +73,7 @@ Insert shapes from Excalidraw libraries (`.excalidrawlib` files, such as those f
 
 - **Press <kbd>⇧L</kbd>**, or the books button at the right of the toolbar. A list of every item in every library of the libraries folder drops down; type to filter by library or item name.
 - **Click** an item (or <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd>) to add it. With <kbd>⇧L</kbd> it goes where the pointer is; with the button, in the middle of the view. It arrives selected, as one group, ready to drag. <kbd>Esc</kbd> closes the list.
-- **The folder** is `~/Data/Excalidraw/Libraries` unless you set another under Settings › Mods › Excalidraw (`mods.excalidraw.libraries_folder` in `settings.json`). Both library formats are read; items without a name are listed by their first text, else as *Item N*.
+- **The folder** is the one you choose under Settings › Mods › Excalidraw (`mods.excalidraw.libraries_folder` in `settings.json`, for example `~/Excalidraw/Libraries`); until then the list asks for it. Both library formats are read; items without a name are listed by their first text, else as *Item N*.
 - A file that can't be read is skipped with a notification. Libraries are read the first time the list opens in a pane; files added later show up the next time it opens, while edits to a file already read show after the pane reopens.
 
 ## Saving and sync

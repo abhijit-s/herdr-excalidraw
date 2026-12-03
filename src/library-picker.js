@@ -30,6 +30,12 @@ export class LibraryPicker {
     if (folder !== this.folder) { this.folder = folder; this.byFile = new Map(); }
     this.loaded = false;
     let names;
+    if (!folder) {
+      this.items = [];
+      this.error = "Choose a libraries folder under Settings > Mods > Excalidraw.";
+      this.loaded = true;
+      return;
+    }
     try {
       names = (await fs.readdir(folder, { withFileTypes: true }))
         .filter((e) => !e.isDirectory() && e.name.toLowerCase().endsWith(LIBRARY_EXT) && !e.name.startsWith("."))
